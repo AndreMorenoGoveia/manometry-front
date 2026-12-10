@@ -8,7 +8,7 @@ interface HeroProps {
 
 export default function Hero({ accent, diseases }: HeroProps) {
   return (
-    <section id="topo" className="relative min-h-[100svh] overflow-hidden">
+    <section id="topo" className="relative min-h-[100svh] select-none overflow-hidden">
       <div className="pointer-events-none absolute inset-0 -z-10">
         <TopographyField accent={accent} intensity={0.92} />
       </div>

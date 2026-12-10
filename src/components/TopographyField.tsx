@@ -379,6 +379,13 @@ export default function TopographyField({
       pointer.targetX = event.clientX / window.innerWidth;
       pointer.targetY = 1 - event.clientY / window.innerHeight;
       pointer.glow = 1;
+      // A held press follows the pointer, keeping its pressure as it moves.
+      const held = clicks.find((click) => click.released === null);
+      if (held) {
+        const box = canvas.getBoundingClientRect();
+        held.x = (event.clientX - box.left) / Math.max(box.width, 1);
+        held.y = 1 - (event.clientY - box.top) / Math.max(box.height, 1);
+      }
     };
     const onPointerDown = (event: PointerEvent) => {
       const box = canvas.getBoundingClientRect();
