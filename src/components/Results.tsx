@@ -21,14 +21,14 @@ export default function Results({ model, diseases }: ResultsProps) {
 
   return (
     <section id="resultados" className="relative scroll-mt-24 border-t hairline py-28 sm:py-36">
-      <div className="mx-auto max-w-[1180px] px-6 lg:px-10">
+      <div className="wrap mx-auto max-w-[1300px] px-6 lg:px-10">
         <Reveal>
           <header className="max-w-3xl">
             <p className="kicker mb-6 flex items-center gap-3">
               <span className="h-px w-10 bg-current opacity-50" />
               Resultados
             </p>
-            <h2 className="text-[clamp(1.9rem,4.4vw,3.4rem)] font-medium leading-[1.05] tracking-[-0.035em]">
+            <h2 className="text-[clamp(2rem,5vw,4rem)] font-medium leading-[1.02] tracking-[-0.04em]">
               Acerto por classe na partição de teste
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-mist">
@@ -42,7 +42,7 @@ export default function Results({ model, diseases }: ResultsProps) {
 
         {rows.length === 0 ? (
           <Reveal>
-            <p className="mt-12 rounded-2xl border hairline bg-slab/30 p-7 text-sm text-mist">
+            <p className="mt-12 rounded-2xl border hairline bg-slab p-7 text-sm text-mist">
               O desempenho por classe aparece quando a API consegue ler as previsões guardadas
               junto do checkpoint.
             </p>
@@ -110,13 +110,20 @@ export default function Results({ model, diseases }: ResultsProps) {
 
         {test?.accuracy != null && (
           <Reveal delay={80}>
-            <p className="mt-8 text-sm leading-relaxed text-dim">
+            <p className="mt-8 max-w-3xl text-base leading-relaxed text-mist">
               No conjunto das sete classes o modelo acerta {percent(test.accuracy, 1)} dos exames.
               As classes raras puxam a média para baixo, e é por isso que a tabela vem antes do
               número único.
             </p>
           </Reveal>
         )}
+
+        <a
+          href="#analise"
+          className="mt-12 inline-flex items-center gap-3 rounded-full bg-chalk px-6 py-3 text-sm font-medium text-void transition-transform duration-300 hover:-translate-y-0.5 active:translate-y-0"
+        >
+          Enviar um laudo
+        </a>
       </div>
     </section>
   );

@@ -38,7 +38,7 @@ export default function DiagnosisCard({ result, onOpenAtlas }: DiagnosisCardProp
     <article
       className="relative overflow-hidden rounded-3xl border hairline p-8 sm:p-12"
       style={{
-        background: `linear-gradient(140deg, ${alpha(diagnosis.accent, 0.14)}, rgba(15,20,32,0.6) 46%, rgba(9,11,18,0.9))`,
+        background: `linear-gradient(140deg, ${alpha(diagnosis.accent, 0.14)}, #ffffff 46%, #f6f8f9)`,
       }}
     >
       <div

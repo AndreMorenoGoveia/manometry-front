@@ -30,7 +30,7 @@ function Cell({
 
 export default function StudyMetrics({ study }: StudyMetricsProps) {
   return (
-    <section className="rounded-3xl border hairline bg-slab/40 p-7 sm:p-9">
+    <section className="rounded-3xl border hairline bg-slab p-7 sm:p-9">
       <header className="mb-7 flex items-baseline justify-between gap-4">
         <h4 className="text-lg font-medium tracking-tight">Resumo do estudo</h4>
         <span className="kicker">{study.swallows} deglutições</span>

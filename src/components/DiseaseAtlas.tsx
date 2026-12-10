@@ -1,18 +1,10 @@
 import { useMemo } from "react";
 
+import ReferenceGauges from "./ReferenceGauges";
 import ReferenceImage from "./ReferenceImage";
 import Reveal from "./Reveal";
-import SchematicPlot from "./SchematicPlot";
 import { alpha, percent } from "../lib/format";
 import type { Disease, PerClassMetric } from "../types";
-
-const METRIC_LABEL: Record<string, string> = {
-  irp4: "IRP mediana",
-  dci: "DCI",
-  distal_latency: "Latência distal",
-  pressurization: "Pressurização",
-  egj_basal: "JEG basal",
-};
 
 interface DiseaseAtlasProps {
   diseases: Disease[];
@@ -65,7 +57,7 @@ export default function DiseaseAtlas({
 
   return (
     <section id="atlas" className="relative scroll-mt-24 py-28 sm:py-36">
-      <div className="mx-auto max-w-[1400px] px-6 lg:px-10">
+      <div className="wrap mx-auto max-w-[1300px] px-6 lg:px-10">
         <Reveal>
           <header className="max-w-3xl">
             <p className="kicker mb-6 flex items-center gap-3">
@@ -73,7 +65,7 @@ export default function DiseaseAtlas({
               Atlas
             </p>
             <h2 className="text-[clamp(2rem,5vw,4rem)] font-medium leading-[1.02] tracking-[-0.04em]">
-              Atlas dos oito diagnósticos
+              Atlas dos sete diagnósticos
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-mist">
               Critérios da Classificação de Chicago v4.0, a assinatura de cada uma na topografia de
@@ -139,7 +131,7 @@ export default function DiseaseAtlas({
             <div
               className="relative overflow-hidden rounded-3xl border hairline p-8 sm:p-10"
               style={{
-                background: `linear-gradient(150deg, ${alpha(active.accent, 0.10)}, rgba(9,11,18,0.7) 55%)`,
+                background: `linear-gradient(150deg, ${alpha(active.accent, 0.10)}, #ffffff 55%)`,
               }}
             >
               <div
@@ -154,7 +146,7 @@ export default function DiseaseAtlas({
                   <h3 className="mt-4 text-[clamp(1.75rem,3.4vw,2.75rem)] font-medium leading-[1.04] tracking-[-0.035em]">
                     {active.name}
                   </h3>
-                  <p className="mt-2 text-sm text-dim">{active.english}</p>
+                  <p className="mt-2 text-sm text-mist">{active.english}</p>
                   <p className="mt-5 text-lg leading-snug text-mist">{active.tagline}</p>
                   <p className="mt-6 text-[0.975rem] leading-relaxed text-mist">{active.summary}</p>
 
@@ -185,41 +177,29 @@ export default function DiseaseAtlas({
             </div>
 
             <div className="mt-8 grid gap-8 sm:grid-cols-2">
-              <div className="rounded-2xl border hairline bg-slab/30 p-7">
+              <div className="rounded-2xl border hairline bg-slab p-7">
                 <List title="Critérios · Chicago v4.0" items={active.criteria} accent={active.accent} />
               </div>
 
-              <div className="rounded-2xl border hairline bg-slab/30 p-7">
+              <div className="rounded-2xl border hairline bg-slab p-7">
                 <h4 className="kicker mb-3" style={{ color: active.accent }}>
                   No traçado
                 </h4>
                 <p className="text-[0.925rem] leading-relaxed text-mist">{active.topography}</p>
-                <div className="mt-5 flex items-center gap-5 border-t hairline pt-5">
-                  <SchematicPlot
-                    slug={active.slug}
-                    accent={active.accent}
-                    className="h-32 w-auto shrink-0"
-                  />
-                  <dl className="flex min-w-0 flex-col gap-2.5">
-                    {Object.entries(active.metric_signature).map(([key, value]) => (
-                      <div key={key}>
-                        <dt className="kicker">{METRIC_LABEL[key] ?? key}</dt>
-                        <dd className="mt-0.5 text-xs leading-snug text-mist">{value}</dd>
-                      </div>
-                    ))}
-                  </dl>
+                <div className="mt-6 border-t hairline pt-6">
+                  <ReferenceGauges slug={active.slug} accent={active.accent} signature={active.metric_signature} />
                 </div>
               </div>
 
-              <div className="rounded-2xl border hairline bg-slab/30 p-7">
+              <div className="rounded-2xl border hairline bg-slab p-7">
                 <List title="Quadro clínico" items={active.symptoms} accent={active.accent} />
               </div>
 
-              <div className="rounded-2xl border hairline bg-slab/30 p-7">
+              <div className="rounded-2xl border hairline bg-slab p-7">
                 <List title="Diagnóstico diferencial" items={active.differential} accent={active.accent} />
               </div>
 
-              <div className="rounded-2xl border hairline bg-slab/30 p-7 sm:col-span-2">
+              <div className="rounded-2xl border hairline bg-slab p-7 sm:col-span-2">
                 <h4 className="kicker mb-3" style={{ color: active.accent }}>
                   Conduta
                 </h4>

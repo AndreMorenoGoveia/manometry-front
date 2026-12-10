@@ -55,7 +55,7 @@ check(
 check(await page.locator("[data-testid=dropzone]").isVisible(), "a zona de upload não apareceu");
 await page.waitForSelector("nav[aria-label=Diagnósticos]");
 const atlasEntries = await page.locator("nav[aria-label=Diagnósticos] button").count();
-check(atlasEntries === 8, `o atlas listou ${atlasEntries} classes em vez de 8`);
+check(atlasEntries === 7, `o atlas listou ${atlasEntries} classes em vez de 7`);
 if (SHOTS) await page.screenshot({ path: `${OUT}/01-hero.png`, timeout: 120_000 });
 
 // --- every atlas entry renders ----------------------------------------------

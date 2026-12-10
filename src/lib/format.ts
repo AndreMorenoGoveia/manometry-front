@@ -71,3 +71,9 @@ export function alpha(hex: string, opacity: number): string {
   if (!Number.isFinite(numeric) || full.length !== 6) return `rgba(96, 230, 200, ${opacity})`;
   return `rgba(${(numeric >> 16) & 255}, ${(numeric >> 8) & 255}, ${numeric & 255}, ${opacity})`;
 }
+
+/** The API's class colours are tuned for a dark page; on the white page they are darkened to keep contrast. */
+export const deepen = (hex: string, factor = 0.5): string =>
+  /^#[0-9a-f]{6}$/i.test(hex)
+    ? `#${[1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * factor).toString(16).padStart(2, "0")).join("")}`
+    : hex;

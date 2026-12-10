@@ -1,32 +1,33 @@
 @import "tailwindcss";
 
 @theme {
-  --color-void: #05060a;
-  --color-ink: #090b12;
-  --color-slab: #0f1420;
-  --color-ridge: #161c2b;
-  --color-chalk: #eef2f8;
-  --color-mist: #98a3ba;
-  --color-dim: #5c6780;
-  --color-signal: #60e6c8;
-  --color-ember: #ff8a5c;
-  --color-alarm: #ff5c7a;
+  /* Clinical light theme: the names keep their roles (void = page ground, chalk = main ink). */
+  --color-void: #f2f6f7;
+  --color-ink: #f8fafb;
+  --color-slab: #ffffff;
+  --color-ridge: #e1e8eb;
+  --color-chalk: #16202a;
+  --color-mist: #3f4b57;
+  --color-dim: #66727e;
+  --color-signal: #0b7a75;
+  --color-ember: #b45309;
+  --color-alarm: #be123c;
 
-  --font-display: "Inter Tight", "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-display: "Gabarito", ui-sans-serif, system-ui, sans-serif;
+  --font-text: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
   :root {
-    color-scheme: dark;
-    --hairline: color-mix(in oklab, var(--color-chalk) 9%, transparent);
+    color-scheme: light;
+    --hairline: color-mix(in oklab, var(--color-chalk) 12%, transparent);
   }
 
   html {
     -webkit-text-size-adjust: 100%;
-    scrollbar-gutter: stable;
     /* Fallback for when Lenis is absent; `useSmoothScroll` turns it off while
        Lenis is driving the scroll position itself. */
     scroll-behavior: smooth;
@@ -36,7 +37,7 @@
     margin: 0;
     background: var(--color-void);
     color: var(--color-chalk);
-    font-family: var(--font-display);
+    font-family: var(--font-text);
     font-synthesis-weight: none;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -44,7 +45,7 @@
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--color-signal) 32%, transparent);
+    background: color-mix(in oklab, var(--color-signal) 22%, transparent);
     color: var(--color-chalk);
   }
 
@@ -71,6 +72,7 @@
   }
 
   h1, h2, h3, h4 {
+    font-family: var(--font-display);
     font-weight: 500;
     letter-spacing: -0.03em;
     text-wrap: balance;
@@ -88,7 +90,7 @@
   }
 
   .glass {
-    background: color-mix(in oklab, var(--color-slab) 72%, transparent);
+    background: color-mix(in oklab, var(--color-void) 82%, transparent);
     backdrop-filter: blur(18px) saturate(140%);
     -webkit-backdrop-filter: blur(18px) saturate(140%);
     border: 1px solid var(--hairline);
@@ -114,7 +116,7 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    opacity: 0.28;
+    opacity: 0;
     mix-blend-mode: overlay;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
   }
@@ -131,18 +133,6 @@
 }
 
 @layer utilities {
-  .reveal {
-    opacity: 0;
-    transform: translate3d(0, 26px, 0);
-    transition:
-      opacity 0.9s var(--ease-out-expo),
-      transform 0.9s var(--ease-out-expo);
-  }
-  .reveal[data-visible="true"] {
-    opacity: 1;
-    transform: none;
-  }
-
   .text-balance {
     text-wrap: balance;
   }
@@ -181,9 +171,5 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
-  }
-  .reveal {
-    opacity: 1;
-    transform: none;
   }
 }

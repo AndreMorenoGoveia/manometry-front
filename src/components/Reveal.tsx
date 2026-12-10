@@ -1,7 +1,5 @@
 import type { ReactNode } from "react";
 
-import { useReveal } from "../lib/useReveal";
-
 interface RevealProps {
   children: ReactNode;
   delay?: number;
@@ -9,18 +7,8 @@ interface RevealProps {
   as?: "div" | "section" | "li" | "article";
 }
 
-/** Fade-and-rise on first entry. The transition itself lives in `styles.css`. */
-export default function Reveal({ children, delay = 0, className = "", as = "div" }: RevealProps) {
-  const { ref, visible } = useReveal<HTMLDivElement>();
+/** A plain wrapper: content sits at rest, with no fade or rise on scroll. */
+export default function Reveal({ children, className = "", as = "div" }: RevealProps) {
   const Tag = as;
-  return (
-    <Tag
-      ref={ref as never}
-      data-visible={visible}
-      style={{ transitionDelay: `${delay}ms` }}
-      className={`reveal ${className}`}
-    >
-      {children}
-    </Tag>
-  );
+  return <Tag className={className}>{children}</Tag>;
 }

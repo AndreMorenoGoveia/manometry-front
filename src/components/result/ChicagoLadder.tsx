@@ -13,7 +13,7 @@ interface ChicagoLadderProps {
  */
 export default function ChicagoLadder({ gates }: ChicagoLadderProps) {
   return (
-    <section className="rounded-3xl border hairline bg-slab/40 p-7 sm:p-9">
+    <section className="rounded-3xl border hairline bg-slab p-7 sm:p-9">
       <header className="mb-7">
         <h4 className="text-lg font-medium tracking-tight">Portas da Classificação de Chicago</h4>
         <p className="mt-2 text-sm leading-relaxed text-mist">

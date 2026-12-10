@@ -1,5 +1,3 @@
-import { useEffect, useState } from "react";
-
 import type { Health } from "../types";
 
 const SECTIONS = [
@@ -13,15 +11,6 @@ interface NavProps {
 }
 
 export default function Nav({ health }: NavProps) {
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   // The narrow layout drops the wordmark's subtitle and the device suffix; the
   // bar has to stay one line at 320 px.
   const status = !health
@@ -34,21 +23,9 @@ export default function Nav({ health }: NavProps) {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-        scrolled ? "border-b hairline bg-void/70 backdrop-blur-xl" : "border-b border-transparent"
-      }`}
+      className="fixed inset-x-0 top-0 z-50 border-b hairline bg-void/90 backdrop-blur-xl"
     >
-      {/* Over the hero the bar has no plate of its own, and the pressure field
-          behind it is at its brightest right there; a short fade keeps the
-          wordmark and the links readable without boxing them in. */}
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute inset-x-0 top-0 h-24 transition-opacity duration-500 ${
-          scrolled ? "opacity-0" : "opacity-100"
-        }`}
-        style={{ background: "linear-gradient(rgba(5,6,10,0.78), transparent)" }}
-      />
-      <nav className="relative mx-auto flex h-16 max-w-[1400px] items-center justify-between px-6 lg:px-10">
+      <nav className="wrap relative mx-auto flex h-16 max-w-[1300px] items-center justify-between px-6 lg:px-10">
         <a href="#topo" className="group flex items-center gap-3">
           <svg viewBox="0 0 32 20" className="h-4 w-7 overflow-visible" aria-hidden="true">
             <path

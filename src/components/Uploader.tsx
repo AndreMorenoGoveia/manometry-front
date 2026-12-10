@@ -91,10 +91,10 @@ export default function Uploader({
           setDragging(false);
           if (!disabled) accept(event.dataTransfer.files);
         }}
-        className={`group relative overflow-hidden rounded-3xl border border-dashed p-10 transition-all duration-500 sm:p-14 ${
+        className={`group relative overflow-hidden rounded-3xl border border-dashed p-10 focus-within:border-signal focus-within:ring-2 focus-within:ring-signal/40 transition-all duration-500 sm:p-14 ${
           dragging
             ? "border-signal/70 bg-signal/[0.06]"
-            : "border-chalk/12 bg-slab/40 hover:border-chalk/25"
+            : "border-chalk/12 bg-slab hover:border-chalk/25"
         } ${disabled ? "pointer-events-none" : ""} ${disabled && !warming ? "opacity-50" : ""}`}
         aria-busy={warming}
       >
@@ -102,7 +102,7 @@ export default function Uploader({
           className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-700 group-hover:opacity-100"
           style={{
             background:
-              "radial-gradient(60% 60% at 50% 0%, rgba(96,230,200,0.10), transparent 70%)",
+              "radial-gradient(60% 60% at 50% 0%, rgba(11,122,117,0.07), transparent 70%)",
           }}
         />
         {warming ? (
@@ -128,10 +128,10 @@ export default function Uploader({
               />
             </svg>
             <div>
-              <p className="text-xl font-medium tracking-tight sm:text-2xl">
+              <label htmlFor="laudo" className="block text-xl font-medium tracking-tight sm:text-2xl">
                 Arraste o laudo aqui
-              </p>
-              <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-mist">
+              </label>
+              <p className="mx-auto mt-2 max-w-md text-base leading-relaxed text-mist">
                 .docx ou .rtf com as topografias das dez deglutições de água. O arquivo é lido em
                 memória e não é gravado no servidor.
               </p>
@@ -139,12 +139,14 @@ export default function Uploader({
             <button
               type="button"
               onClick={() => inputRef.current?.click()}
-              className="rounded-full bg-chalk px-6 py-3 text-sm font-medium text-void transition-transform duration-300 hover:-translate-y-0.5"
+              className="rounded-full bg-chalk px-6 py-3 text-sm font-medium text-void transition-transform duration-300 hover:-translate-y-0.5 active:translate-y-0"
             >
               Escolher arquivo
             </button>
             <input
               ref={inputRef}
+              id="laudo"
+              tabIndex={-1}
               type="file"
               accept=".docx,.rtf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/rtf"
               className="sr-only"
@@ -172,7 +174,7 @@ export default function Uploader({
               type="button"
               disabled={disabled || loadingSample !== null}
               onClick={() => onSample(slug)}
-              className="rounded-full border hairline px-3.5 py-1.5 text-xs text-mist transition-colors hover:border-chalk/30 hover:text-chalk disabled:opacity-40"
+              className="rounded-full border hairline min-h-11 px-4 py-2 text-sm text-mist transition-colors hover:border-chalk/30 hover:text-chalk disabled:opacity-40"
             >
               {loadingSample === slug ? "preparando…" : sampleLabel(slug)}
             </button>

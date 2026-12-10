@@ -80,7 +80,7 @@ describe("DiseaseAtlas", () => {
     expect(within(entry).getByText("deste exame")).toBeInTheDocument();
   });
 
-  it("renders a schematic for every diagnosis", () => {
+  it("lists the reference measurements of every diagnosis", () => {
     for (const disease of diseases) {
       const { unmount } = render(
         <DiseaseAtlas
@@ -91,10 +91,9 @@ describe("DiseaseAtlas", () => {
           highlight={null}
         />,
       );
-      expect(
-        screen.getAllByRole("img", { name: new RegExp(`Assinatura esquemática de ${disease.slug}`) })
-          .length,
-      ).toBeGreaterThan(0);
+      for (const value of Object.values(disease.metric_signature)) {
+        expect(screen.getAllByText(value).length).toBeGreaterThan(0);
+      }
       unmount();
     }
   });
@@ -134,7 +133,7 @@ describe("ReferenceImage", () => {
     try {
       renderAtlas("normal_motility");
       expect(
-        await screen.findByText(/Esquema da assinatura no traçado/),
+        (await screen.findAllByRole("img", { name: /Assinatura esquemática/ }))[0],
       ).toBeInTheDocument();
     } finally {
       delete (HTMLImageElement.prototype as never as Record<string, unknown>)["complete"];

@@ -1,3 +1,4 @@
+import { deepen } from "./lib/format";
 import type { AnalysisResponse, Disease, Health, ModelCard } from "./types";
 
 /**
@@ -35,8 +36,12 @@ async function readError(response: Response): Promise<string> {
 async function getJson<T>(path: string, signal?: AbortSignal): Promise<T> {
   const response = await fetch(`${BASE}${path}`, { signal });
   if (!response.ok) throw new ApiError(await readError(response), response.status);
-  return (await response.json()) as T;
+  return readJson<T>(response);
 }
+
+/** Every `accent` the API sends is darkened for the light page. */
+const readJson = async <T>(response: Response): Promise<T> =>
+  JSON.parse(await response.text(), (key, value) => (key === "accent" && typeof value === "string" ? deepen(value) : value)) as T;
 
 export const getHealth = (signal?: AbortSignal) => getJson<Health>("/api/health", signal);
 
@@ -75,5 +80,5 @@ export async function analyze(file: File, signal?: AbortSignal): Promise<Analysi
   body.append("file", file, file.name);
   const response = await fetch(`${BASE}/api/analyze`, { method: "POST", body, signal });
   if (!response.ok) throw new ApiError(await readError(response), response.status);
-  return (await response.json()) as AnalysisResponse;
+  return readJson<AnalysisResponse>(response);
 }

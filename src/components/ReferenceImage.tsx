@@ -37,7 +37,7 @@ export default function ReferenceImage({ slug, accent, name }: ReferenceImagePro
     <figure className="flex flex-col gap-4">
       <div
         className="relative overflow-hidden rounded-2xl border hairline p-3"
-        style={{ background: `linear-gradient(160deg, ${alpha(accent, 0.12)}, rgba(9,11,18,0.85))` }}
+        style={{ background: `linear-gradient(160deg, ${alpha(accent, 0.12)}, #f3f6f7)` }}
       >
         <div
           className="pointer-events-none absolute -left-16 -top-16 h-48 w-48 rounded-full blur-3xl"
@@ -63,11 +63,6 @@ export default function ReferenceImage({ slug, accent, name }: ReferenceImagePro
           <div className="absolute inset-0 animate-pulse rounded-2xl bg-chalk/[0.03]" />
         )}
       </div>
-      <figcaption className="text-xs leading-relaxed text-dim">
-        {state === "missing"
-          ? "Esquema da assinatura no traçado. O exemplo real aparece quando o corpus está montado no servidor."
-          : "Deglutição real da partição de teste, com a moldura branca já removida: é exatamente o recorte que o modelo recebe."}
-      </figcaption>
     </figure>
   );
 }

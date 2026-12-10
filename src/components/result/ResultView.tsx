@@ -75,7 +75,7 @@ export default function ResultView({ result, onReset, onOpenAtlas }: ResultViewP
         <SwallowStrip swallows={result.swallows} />
       </Reveal>
 
-      <p className="mt-2 rounded-2xl border hairline bg-slab/30 p-6 text-xs leading-relaxed text-dim">
+      <p className="mt-2 rounded-2xl border hairline bg-slab p-6 text-xs leading-relaxed text-dim">
         Ferramenta de apoio à decisão e de pesquisa. A classificação e as métricas exibidas são
         estimadas a partir das imagens do laudo e não substituem a leitura do exame por um médico
         habilitado nem a análise dos traçados originais.

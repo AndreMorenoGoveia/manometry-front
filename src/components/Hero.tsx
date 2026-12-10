@@ -19,19 +19,18 @@ export default function Hero({ accent, diseases }: HeroProps) {
         className="pointer-events-none absolute inset-0 -z-10"
         style={{
           background:
-            "radial-gradient(130% 95% at 50% 6%, transparent 22%, rgba(5,6,10,0.66) 68%, #05060a 100%)",
+            "radial-gradient(130% 95% at 50% 6%, transparent 40%, rgba(242,246,247,0.5) 78%, #f2f6f7 100%)",
         }}
       />
       <div
         className="pointer-events-none absolute inset-0 -z-10"
         style={{
           background:
-            "linear-gradient(100deg, rgba(5,6,10,0.86) 0%, rgba(5,6,10,0.62) 38%, rgba(5,6,10,0.12) 66%, transparent 100%)",
+            "linear-gradient(100deg, rgba(242,246,247,0.86) 0%, rgba(242,246,247,0.66) 38%, rgba(242,246,247,0.1) 66%, transparent 100%)",
         }}
       />
-      <div className="grain pointer-events-none absolute inset-0 -z-10" />
 
-      <div className="mx-auto flex min-h-[100svh] max-w-[1400px] flex-col justify-between px-6 pb-10 pt-28 lg:px-10">
+      <div className="wrap mx-auto flex min-h-[100svh] max-w-[1300px] flex-col justify-between px-6 pb-10 pt-28 lg:px-10">
         <div className="flex flex-1 items-center">
           <div className="max-w-4xl">
             <p className="kicker mb-8 flex items-center gap-3">
@@ -51,7 +50,7 @@ export default function Hero({ accent, diseases }: HeroProps) {
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <a
                 href="#analise"
-                className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-chalk px-7 py-3.5 text-[0.95rem] font-medium text-void transition-transform duration-300 hover:-translate-y-0.5"
+                className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-chalk px-6 py-3 text-sm font-medium text-void transition-transform duration-300 hover:-translate-y-0.5 active:translate-y-0"
               >
                 Enviar um laudo
                 <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden="true">
@@ -67,7 +66,7 @@ export default function Hero({ accent, diseases }: HeroProps) {
               </a>
               <a
                 href="#atlas"
-                className="inline-flex items-center gap-2 rounded-full border hairline px-6 py-3.5 text-[0.95rem] text-mist transition-colors hover:border-chalk/30 hover:text-chalk"
+                className="inline-flex items-center gap-2 rounded-full border hairline px-6 py-3 text-sm font-medium text-mist transition-colors hover:border-chalk/30 hover:text-chalk"
               >
                 Atlas das sete classes
               </a>

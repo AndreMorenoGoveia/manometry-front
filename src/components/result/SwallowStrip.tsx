@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { alpha, formatMetric, formatUnit, percent } from "../../lib/format";
+import { alpha, deepen, formatMetric, formatUnit, percent } from "../../lib/format";
 import type { SwallowResult } from "../../types";
 
 const PATTERN_TONE: Record<string, string> = {
@@ -13,7 +13,7 @@ const PATTERN_TONE: Record<string, string> = {
   panesophageal: "#E879F9",
 };
 
-const tone = (pattern: string) => PATTERN_TONE[pattern] ?? "#98a3ba";
+const tone = (pattern: string) => deepen(PATTERN_TONE[pattern] ?? "#98a3ba");
 
 interface SwallowStripProps {
   swallows: SwallowResult[];
@@ -24,7 +24,7 @@ export default function SwallowStrip({ swallows }: SwallowStripProps) {
   const active = swallows[Math.min(selected, swallows.length - 1)];
 
   return (
-    <section className="rounded-3xl border hairline bg-slab/40 p-7 sm:p-9">
+    <section className="rounded-3xl border hairline bg-slab p-7 sm:p-9">
       <header className="mb-7 flex flex-wrap items-baseline justify-between gap-4">
         <div>
           <h4 className="text-lg font-medium tracking-tight">As deglutições, uma a uma</h4>
@@ -51,7 +51,7 @@ export default function SwallowStrip({ swallows }: SwallowStripProps) {
                 aria-pressed={isActive}
                 className="group relative block w-[104px] overflow-hidden rounded-xl border transition-all duration-300 sm:w-[124px]"
                 style={{
-                  borderColor: isActive ? colour : "rgba(238,242,248,0.10)",
+                  borderColor: isActive ? colour : "rgba(22,32,42,0.12)",
                   boxShadow: isActive ? `0 0 0 1px ${colour}, 0 12px 36px ${alpha(colour, 0.22)}` : "none",
                   transform: isActive ? "translateY(-3px)" : "none",
                 }}
@@ -68,7 +68,7 @@ export default function SwallowStrip({ swallows }: SwallowStripProps) {
                 )}
                 <span
                   className="absolute inset-x-0 bottom-0 flex items-center justify-between px-2 py-1.5 text-[0.625rem]"
-                  style={{ background: "linear-gradient(transparent, rgba(5,6,10,0.92) 45%)" }}
+                  style={{ background: "linear-gradient(transparent, rgba(255,255,255,0.94) 45%)" }}
                 >
                   <span className="numeral text-chalk">{swallow.index}</span>
                   <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: colour }} />

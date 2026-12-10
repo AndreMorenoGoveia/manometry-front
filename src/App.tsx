@@ -21,7 +21,7 @@ import ResultView from "./components/result/ResultView";
 import { scrollToId, useSmoothScroll } from "./lib/useSmoothScroll";
 import type { AnalysisResponse, Disease, Health, ModelCard } from "./types";
 
-const DEFAULT_ACCENT = "#60e6c8";
+const DEFAULT_ACCENT = "#0b7a75";
 
 // Cloud Run scales to zero: the first request boots a container and loads the checkpoint before it
 // answers (about 30 s). Health is polled until the model is in memory, and the upload waits for it.
@@ -160,7 +160,7 @@ export default function App() {
         <Hero accent={accent} diseases={diseases} />
 
         <section id="analise" className="relative scroll-mt-24 border-t hairline py-28 sm:py-36">
-          <div className="mx-auto max-w-[1180px] px-6 lg:px-10">
+          <div className="wrap mx-auto max-w-[1300px] px-6 lg:px-10">
             <Reveal>
               <header className="mb-14 max-w-3xl">
                 <p className="kicker mb-6 flex items-center gap-3">
